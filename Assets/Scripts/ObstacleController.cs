@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class ObstacleController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
     private Rigidbody2D obstacleBody;
 
     [SerializeField] private GameObject Top;
@@ -30,5 +28,20 @@ public class ObstacleController : MonoBehaviour
     void Update()
     {
         
+    }
+
+    private void OnEnable()
+    {
+        GameController.OnGameRestart += this.OnGameRestart;
+    }
+
+    private void OnDisable()
+    {
+        GameController.OnGameRestart -= this.OnGameRestart;
+    }
+
+    private void OnGameRestart()
+    {
+        Destroy(this.gameObject);
     }
 }

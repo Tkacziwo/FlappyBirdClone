@@ -42,7 +42,7 @@ public class BirdController : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         var gameObject = collision.gameObject;
-        if(gameObject.name == "ScoreArea")
+        if (gameObject.name == "ScoreArea")
         {
             OnEnterScoreArea();
         }
@@ -60,5 +60,20 @@ public class BirdController : MonoBehaviour
     private void OnObstacleHit()
     {
         OnHit.Invoke();
+    }
+
+    private void OnEnable()
+    {
+        GameController.OnGameRestart += Restart;
+    }
+
+    private void OnDisable()
+    {
+        GameController.OnGameRestart -= Restart;
+    }
+
+    private void Restart()
+    {
+        this.transform.SetPositionAndRotation(new Vector3(-7f, 2f, 0), Quaternion.identity);
     }
 }
